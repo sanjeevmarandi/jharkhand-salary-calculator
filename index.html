@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SALARY CALCULATOR</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#172033;background:#edf4ff}
+*{box-sizing:border-box}body{margin:0;padding:22px 12px 36px;background:linear-gradient(145deg,#eaf4ff,#f8fbff 55%,#e9f3ff)}
+.wrap{max-width:760px;margin:auto}.hero{background:linear-gradient(110deg,#103879,#087bc5);color:white;border-radius:22px;padding:24px 18px;text-align:center;box-shadow:0 10px 24px #164a8a30}
+.hero h1{margin:0;font-size:clamp(25px,5vw,36px);letter-spacing:.5px}.hero p{margin:7px 0 0;color:#d7eaff;font-size:12px;font-weight:700;letter-spacing:1.5px}
+.panel{background:white;border-radius:18px;padding:16px;margin-top:18px;box-shadow:0 7px 22px #193c6812;border:1px solid #e6edf7}
+.panel h2{font-size:19px;color:white;margin:-2px -2px 14px;padding:12px 14px;border-radius:12px}
+.allow{border:1px solid #49bd79}.allow h2{background:linear-gradient(90deg,#087a40,#37b85c)}
+.deduct{border:1px solid #ffc16e}.deduct h2{background:linear-gradient(90deg,#e87505,#ffae16)}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:#64748b;font-size:11px;letter-spacing:.4px;padding:8px 5px}td{padding:9px 5px;border-top:1px solid #edf1f6;vertical-align:middle}td:first-child{font-weight:650;font-size:14px}th:nth-child(2),td:nth-child(2){width:92px;text-align:center}th:last-child,td:last-child{width:145px;text-align:right}
+input{width:100%;min-width:0;border:1px solid #cbd8e8;border-radius:9px;padding:10px 8px;font:inherit;font-size:14px;text-align:right;background:#fbfdff;color:#15243b;outline:none}
+input:focus{border-color:#3184df;box-shadow:0 0 0 3px #3184df20}.calc{font-weight:750;color:#138346;white-space:nowrap;font-size:14px}
+.total{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding:14px;border-radius:12px;font-weight:800}.total span:last-child{font-size:19px;font-variant-numeric:tabular-nums}.green{background:#e1f8e9;color:#126b35}.orange{background:#fff0db;color:#a64c00}
+.net{margin-top:18px;background:linear-gradient(135deg,#5825b9,#32127e);color:white;border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 10px 24px #4821a533}.net h2{margin:0 0 8px;font-size:23px}.net .sub{font-size:11px;color:#e5d9ff;font-weight:750;letter-spacing:.5px}.netamount{margin:14px 0;background:#ffda45;color:#24145e;border-radius:13px;padding:13px 8px;font-size:clamp(25px,6vw,36px);font-weight:900;font-variant-numeric:tabular-nums}.wordslabel{font-size:11px;font-weight:800;color:#e7dcff;letter-spacing:1px}.words{margin-top:8px;background:#eee5ff;color:#29165f;border-radius:11px;padding:12px;font-weight:750;line-height:1.5}
+.actions{display:flex;gap:10px;margin-top:16px}.actions button{flex:1;border:0;border-radius:12px;padding:14px 10px;color:white;font-size:14px;font-weight:750;cursor:pointer;box-shadow:0 4px 10px #18385a20}.copy{background:linear-gradient(90deg,#079b68,#10b981)}.reset{background:linear-gradient(90deg,#0879d4,#0755b9)}.foot{text-align:center;color:#64748b;font-size:11px;margin:15px 0}
+@media(max-width:480px){.panel{padding:12px}.panel h2{font-size:17px}th:nth-child(2),td:nth-child(2){width:70px}th:last-child,td:last-child{width:116px}td:first-child{font-size:12px}input{font-size:13px;padding:9px 5px}.calc{font-size:12px}.total span:last-child{font-size:16px}}
+@media print{body{background:white;padding:0}.wrap{max-width:none}.actions{display:none}.panel,.net,.hero{box-shadow:none;break-inside:avoid}input{border:0;background:transparent;padding:0} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><h1>🧮 SALARY CALCULATOR</h1><p>MONTHLY SALARY STATEMENT</p></header>
+<section class="panel allow">
+<h2>🟢 A. ALLOWANCES</h2>
+<table><thead><tr><th>ALLOWANCE HEAD</th><th>RATE (%)</th><th>AMOUNT (₹)</th></tr></thead>
+<tbody>
+<tr><td>1. Basic Pay</td><td></td><td><input id="basic" type="number" min="0" placeholder="Enter basic pay"></td></tr>
+<tr><td>2. DA</td><td><input id="daRate" type="number" min="0" value="63"></td><td class="calc" id="da">₹0.00</td></tr>
+<tr><td>3. HRA</td><td><input id="hraRate" type="number" min="0" value="0"></td><td class="calc" id="hra">₹0.00</td></tr>
+<tr><td>4. Medical Allow.</td><td></td><td><input id="medical" type="number" min="0" value="0"></td></tr>
+<tr><td>5. Travel Allow.</td><td></td><td class="calc" id="travel">₹0.00</td></tr>
+</tbody></table>
+<div class="total green"><span>TOTAL ALLOWANCES</span><span id="totalAllow">₹0.00</span></div>
+</section>
+<section class="panel deduct">
+<h2>🟠 B. DEDUCTIONS</h2>
+<table><tbody>
+<tr><td>1. GLI</td><td><input id="gli" type="number" min="0" value="0"></td></tr>
+<tr><td>2. GPF</td><td><input id="gpf" type="number" min="0" value="0"></td></tr>
+<tr><td>3. PROF TAX</td><td><input id="prof" type="number" min="0" value="0"></td></tr>
+<tr><td>4. I.TAX</td><td><input id="itax" type="number" min="0" value="0"></td></tr>
+</tbody></table>
+<div class="total orange"><span>TOTAL DEDUCTIONS</span><span id="totalDed">₹0.00</span></div>
+</section>
+<section class="net">
+<h2>🏆 C. NET PAY</h2><div class="sub">TOTAL ALLOWANCES − TOTAL DEDUCTIONS</div>
+<div class="netamount" id="net">₹0.00</div>
+<div class="wordslabel">AMOUNT IN WORDS</div><div class="words" id="inWords">(Zero Rupees Only)</div>
+</section>
+<div class="actions"><button class="copy" id="copy">▣ Copy Salary Statement</button><button class="reset" id="reset">↻ Reset Calculator</button></div>
+<div class="foot">All amounts in Indian Rupees. Monthly calculations.<br><strong>© 2026 Sanjeev Marandi. All rights reserved.</strong></div>
+</div>
+<script>
+const ids=['basic','daRate','hraRate','medical','gli','gpf','prof','itax'];
+const val=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+const money=x=>'₹'+new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}).format(x);
+function words(v){
+ let x=Math.round(Math.abs(v));if(!x)return 'Zero';
+ const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+ const b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+ const two=n=>n<20?a[n]:b[Math.floor(n/10)]+(n%10?' '+a[n%10]:'');
+ const sub=n=>n<100?two(n):a[Math.floor(n/100)]+' Hundred'+(n%100?' '+two(n%100):'');
+ let out=[];for(const [d,s] of [[10000000,'Crore'],[100000,'Lakh'],[1000,'Thousand'],[1,'']]){let q=Math.floor(x/d);if(q){out.push(sub(q)+(s?' '+s:''));x%=d}}
+ return (v<0?'Minus ':'')+out.join(' ');
+}
+function calculate(){
+ const basic=val('basic'),da=basic*val('daRate')/100,hra=basic*val('hraRate')/100;
+ const travel=3600+(3600*val('daRate')/100);
+ const total=basic+da+hra+val('medical')+travel;
+ const deductions=val('gli')+val('gpf')+val('prof')+val('itax'),net=total-deductions;
+ document.getElementById('da').textContent=money(da);document.getElementById('hra').textContent=money(hra);
+ document.getElementById('travel').textContent=money(travel);document.getElementById('totalAllow').textContent=money(total);
+ document.getElementById('totalDed').textContent=money(deductions);document.getElementById('net').textContent=money(net);
+ document.getElementById('inWords').textContent='('+words(net)+' Rupees Only)';
+ return {basic,da,hra,medical:val('medical'),travel,total,deductions,net};
+}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',calculate));
+document.getElementById('copy').addEventListener('click',async()=>{
+ const x=calculate(),r=id=>document.getElementById(id).value;
+ const s=`SALARY CALCULATOR\\n\\nA. ALLOWANCES\\nBasic Pay: ${money(x.basic)}\\nDA (${r('daRate')}%): ${money(x.da)}\\nHRA (${r('hraRate')}%): ${money(x.hra)}\\nMedical Allowance: ${money(x.medical)}\\nTravel Allowance: ${money(x.travel)}\\nTOTAL ALLOWANCES: ${money(x.total)}\\n\\nB. DEDUCTIONS\\nGLI: ${money(val('gli'))}\\nGPF: ${money(val('gpf'))}\\nPROF TAX: ${money(val('prof'))}\\nI.TAX: ${money(val('itax'))}\\nTOTAL DEDUCTIONS: ${money(x.deductions)}\\n\\nNET PAY: ${money(x.net)}\\n(${words(x.net)} Rupees Only)`;
+ try{await navigator.clipboard.writeText(s);document.getElementById('copy').textContent='✓ Copied!';setTimeout(()=>document.getElementById('copy').textContent='▣ Copy Salary Statement',1600)}catch(e){window.prompt('Copy your salary statement:',s)}
+});
+document.getElementById('reset').addEventListener('click',()=>{document.getElementById('basic').value='';document.getElementById('daRate').value='63';document.getElementById('hraRate').value='0';['medical','gli','gpf','prof','itax'].forEach(id=>document.getElementById(id).value='0');calculate()});
+calculate();
+</script>
+</body></html>
